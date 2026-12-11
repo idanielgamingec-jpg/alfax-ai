@@ -1,0 +1,25 @@
+ALFAX AI — GUÍA RÁPIDA
+
+1. Sube el CONTENIDO de esta carpeta a la raíz de un repositorio de GitHub.
+2. En Vercel, importa ese repositorio.
+3. En Vercel → Project Settings → Environment Variables:
+   OPENAI_API_KEY = clave privada de API (no se sube a GitHub).
+   OPENAI_MODEL = gpt-5.5 (opcional).
+   OPENAI_IMAGE_MODEL = gpt-image-2.5-flare (opcional).
+4. Haz Deploy.
+
+Para activar cuentas:
+- Edita public/config.js y completa supabaseUrl y supabaseAnonKey.
+- En Supabase configura Site URL y Redirect URLs con tu dominio Vercel.
+- Configura correo/SMTP y los proveedores de acceso que realmente usarás.
+- Crea el bucket avatars y las políticas de Storage por usuario.
+- Nunca uses la clave service_role en el navegador.
+
+Prueba:
+- "Hola, ¿cómo estás?" debe responder con texto, sin crear imagen.
+- "Crea un logo para Alfax AI" debe activar el generador de imágenes.
+- "¿Qué es una imagen vectorial?" debe responder con texto, sin crear imagen.
+- Perfil sin sesión: Invitado.
+- Perfil con sesión: nombre/correo y edición (cuando Supabase esté configurado).
+
+AVISO: OpenAI API puede tener costes separados de ChatGPT. Un adulto responsable debe administrar la clave y los límites de gasto.
